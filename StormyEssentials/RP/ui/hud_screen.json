@@ -1,0 +1,75 @@
+{
+  "namespace": "hud",
+
+  "root_panel": {
+    "modifications": [
+      {
+        "array_name": "controls",
+        "operation": "insert_back",
+        "value": [ { "stormy_sidebar@hud.stormy_sidebar": {} } ]
+      }
+    ]
+  },
+
+  "hud_title_text": {
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_property_name": "((#hud_title_text_string - '§s§b§r') = #hud_title_text_string)",
+        "target_property_name": "#visible"
+      }
+    ]
+  },
+
+  "stormy_sidebar": {
+    "type": "panel",
+    "anchor_from": "right_middle",
+    "anchor_to": "right_middle",
+    "offset": [ -2, 0 ],
+    "size": [ "100%c", "100%c" ],
+    "layer": 10,
+    "bindings": [
+      { "binding_name": "#hud_title_text_string" },
+      {
+        "binding_type": "view",
+        "source_property_name": "(not ((#hud_title_text_string - '§s§b§r') = #hud_title_text_string))",
+        "target_property_name": "#visible"
+      }
+    ],
+    "controls": [
+      {
+        "background": {
+          "type": "image",
+          "texture": "textures/ui/hud_tip_text_background",
+          "alpha": 0.75,
+          "size": [ "100%c + 10px", "100%c + 8px" ],
+          "controls": [
+            {
+              "text": {
+                "type": "label",
+                "anchor_from": "center",
+                "anchor_to": "center",
+                "size": [ "default", "default" ],
+                "max_size": [ 160, "default" ],
+                "text_alignment": "left",
+                "color": [ 1, 1, 1 ],
+                "shadow": true,
+                "text": "#text",
+                "layer": 1,
+                "bindings": [
+                  { "binding_name": "#hud_title_text_string" },
+                  {
+                    "binding_type": "view",
+                    "source_property_name": "(#hud_title_text_string - '§s§b§r')",
+                    "target_property_name": "#text"
+                  }
+                ]
+              }
+            }
+          ]
+        }
+      }
+    ]
+  }
+}
